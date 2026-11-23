@@ -7,12 +7,12 @@ how it was built.
 - **Handbook pages are written in `<LANGUAGE>`.** That holds even where code, comments, commits and
   logs are kept in another language: the documentation follows its readers, not the source.
 - **The handbook links only to what its reader can open.** Published, the pages travel without the
-  repository, and a link into the code, the tracker or notes the reader has no access to leads
-  nowhere. A specification, third-party documentation or a reference the page's reader can open may
-  be linked.
-- **Terms and names are quoted verbatim.** Code excerpts, paths and identifiers appear as written,
-  never replaced by a description of them. Where the English term is the one people say out loud —
-  and usually the one the code uses — it stays untranslated; inventing a local word costs the
+  repository, and a link into it, or into a tracker or notes the reader cannot open, leads nowhere.
+  A specification, third-party documentation or a reference the page's reader can open may be
+  linked.
+- **Identifiers and names are quoted verbatim.** Code excerpts, paths and identifiers appear as
+  written, never replaced by a description of them. Where the English term is the one people say out
+  loud — and usually the one the code uses — it stays untranslated; inventing a local word costs the
   reader the shared vocabulary and the string they would have searched for. Translate what has a
   real equivalent, and name the identifier alongside when a page introduces a term. Names the
   product shows — interface labels, endpoints, parameters, headers, fields, error codes — are
@@ -45,8 +45,9 @@ how it was built.
   works for them — a plan, a version, a permission — stands at the top of the page, not at the step
   where it fails.
 - **Troubleshooting sits with the feature.** No page that collects errors: an error and its fix go
-  under the feature that raises it. Headings use the words the reader searches for, error code
-  included — `Rate limit exceeded (429)`, not `API throttling considerations`.
+  under the feature that raises it, or on the shared topic's page when several raise it. Headings
+  use the words the reader searches for, error code included — `Rate limit exceeded (429)`, not
+  `API throttling considerations`.
 - **Examples run once the placeholders are filled in.** A code block is complete, with nothing
   left out but the values the reader must replace, and those are visibly placeholders. Every other
   value is a realistic one from the product's domain, never `foo` or `test123`.
