@@ -24,23 +24,23 @@ how it was built.
   explain it before any step, and what several features share gets a page of its own, named for
   its topic, never `FAQ` or `Misc`. Delete the rest, and a heading left with nothing under it goes
   too.
-- **Write what the reader cannot see.** The product is in front of them — the screen, or the
-  reference that documents an interface: no description of the screen, no repeat of the reference,
-  no step for a click the screen already makes obvious. Numbered steps are for a task whose order
-  matters or that spans several places. A page earns its text with what the product does not show
-  — limits, quotas, durations, validation rules, retention, something shown only once; the exact
-  error text, its cause and the fix; what cannot be undone, said before the step that does it;
-  what each option leads to where the reader has to choose; the way to a buried target, a path
-  like `Settings > Team > Roles` or the configuration key or call where something is set. A
-  feature that takes a paragraph to find is a flaw in the product: the page gives the shortest way
-  there, and the flaw is reported to whoever builds the product, not explained to the reader.
+- **Write what the reader cannot see.** The product is in front of them — the screen, or a reference
+  that documents an interface where there is one: no description of the screen, no repeat of the
+  reference, no step for a click the screen already makes obvious. Numbered steps are for a task
+  whose order matters or that spans several places. A page earns its text with what the product does
+  not show — limits, quotas, durations, validation rules, retention, something shown only once; the
+  exact error text, its cause and the fix; what cannot be undone, said before the step that does it;
+  what each option leads to where the reader has to choose; the way to a buried target, a path like
+  `Settings > Team > Roles` or the configuration key or call where something is set. A feature that
+  takes a paragraph to find is a flaw in the product: the page gives the shortest way there, and the
+  flaw is reported to whoever builds the product, not explained to the reader.
 - **Never in the handbook:** how the product is built — algorithms, storage, frameworks; why it
   was built that way, what it used to do, what is planned; reassurance without the guarantee
   behind it; settings and files the page's reader cannot reach — the page names who can, where the
   reader has to ask them. What only maintainers need belongs next to the code. Two things look
   alike and stay: why the reader must do or avoid something, told as what happens to them
-  otherwise; and a deprecation, with the feature, naming what replaces it and since which version
-  or date, until the deprecated part is gone.
+  otherwise; and a deprecation, with the feature, naming what replaces it, since which version or
+  date, and when it goes once that is set, until the deprecated part is gone.
 - **One reader per page.** Where the product has several roles, the page names its role at the
   top, and content for another role goes on that role's page. What a reader needs before a feature
   works for them — a plan, a version, a permission — stands at the top of the page, not at the step
