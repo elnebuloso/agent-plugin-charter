@@ -4,13 +4,12 @@ The handbook is what a reader of the product reads. It lives in `<HANDBOOK_DIREC
 written to be published on its own one day. It is a manual for using the product, not a record of
 how it was built.
 
-- **Handbook pages are written in `<LANGUAGE>`.** An English-in-source rule governs code, comments,
-  commits and logs — not the product's documentation.
-- **The handbook links only to what its reader can open.** Published, the pages travel without
-  the repository, and a link into the code, the tracker or notes the reader has no access to leads
-  nowhere. Point into the code by naming the path instead of linking it — whoever has the
-  repository open finds it, whoever has only the pages loses nothing but a click. A specification,
-  third-party documentation or a reference the page's reader can open may be linked.
+- **Handbook pages are written in `<LANGUAGE>`.** That holds even where code, comments, commits and
+  logs are kept in another language: the documentation follows its readers, not the source.
+- **The handbook links only to what its reader can open.** Published, the pages travel without the
+  repository, and a link into the code, the tracker or notes the reader has no access to leads
+  nowhere. A specification, third-party documentation or a reference the page's reader can open may
+  be linked.
 - **Terms and names are quoted verbatim.** Code excerpts, paths and identifiers appear as written,
   never replaced by a description of them. Where the English term is the one people say out loud —
   and usually the one the code uses — it stays untranslated; inventing a local word costs the
@@ -33,7 +32,7 @@ how it was built.
   what each option leads to where the reader has to choose; the way to a buried target, a path like
   `Settings > Team > Roles` or the configuration key or call where something is set. A feature that
   takes a paragraph to find is a flaw in the product: the page gives the shortest way there, and the
-  flaw is reported to whoever builds the product, not explained to the reader.
+  flaw is told to the user in the chat, not explained to the reader.
 - **Never in the handbook:** how the product is built — algorithms, storage, frameworks; why it
   was built that way, what it used to do, what is planned; reassurance without the guarantee
   behind it; settings and files the page's reader cannot reach — the page names who can, where the
