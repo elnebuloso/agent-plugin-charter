@@ -240,21 +240,3 @@ file on its own to catch tests that pass only after another file set up their st
 narrow runs in the task runner are proposed and applied only as approved. The result is
 `.claude/rules/testing-strategy.md`: the measured cost of each run, the cheapest check per kind of
 change, and the full suites before the commit that ships. CI stays as it is; nothing is committed.
-
-### Update Backlog.md guidelines – `/charter:backlog-guidelines-update`
-
-```text
-/charter:backlog-guidelines-update
-```
-
-Replaces the Backlog.md guidelines block in every `CLAUDE.md` under a path with the block the
-installed `backlog` CLI writes today, and commits each changed file on its own as a `chore`. It
-never pushes. A file with uncommitted changes, broken markers or a detached HEAD is left alone, and
-so is a symlink. Ends with a table of what happened per file. Without a path, or whenever something
-is unclear, it asks instead of guessing.
-
-#### With arguments
-
-```text
-/charter:backlog-guidelines-update ~/projects
-```
