@@ -13,8 +13,9 @@ cost to build the next feature here?
 
 The project's own rules are the standard you measure against — `AGENTS.md` or
 `CLAUDE.md`, the files under `.claude/rules/`, and whatever those pull in. Code
-that follows them is not a finding, however you would have written it yourself. Where you think a rule is the problem, say that
-plainly; don't quietly audit against a different one.
+that follows them is not a finding, however you would have written it yourself.
+Where you think a rule is the problem, say that plainly; don't quietly audit
+against a different one.
 
 Get an overview first — entry points, how the modules are cut, where the domain
 logic actually lives. Then read the places that carry that picture, and the
