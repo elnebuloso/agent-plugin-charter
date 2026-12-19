@@ -122,6 +122,6 @@ one. Delete only what the user picks.
 Write each chosen rule exactly as it ships, with its settings filled in and
 nothing else changed: no rewording, no reformatting, no merging of two
 versions. Delete the no-longer-shipped files the user picked. Touch nothing else
-— no `CLAUDE.md`, no other file under `.claude/`. Then list what was written,
-with which settings, and what was deleted. Committing it is the
-user's call.
+— no `AGENTS.md`, no `CLAUDE.md`, no other file under `.claude/`. Then list
+what was written, with which settings, and what was deleted. Committing it is
+the user's call.
