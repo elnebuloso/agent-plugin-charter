@@ -114,6 +114,10 @@ The audits, mockups, UX analysis, ADR consolidation and testing strategy moved t
 `/charter:<skill>`. The `handbook` rule and its audit are gone; `/werkbank:write-documentation`
 writes product documentation instead.
 
+Rules changed names in 0.22.0: `releases` is part of `commits` now, and `private-notes` is called
+`private-directory`. The points on tests and on Conventional Commits moved from `base` to `tests`
+and `commits`. Run `/charter:install-rules` with the new names; it offers to delete the old files.
+
 ### Install rules – `/charter:install-rules`
 
 ```text
