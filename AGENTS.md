@@ -28,8 +28,8 @@ at all. What holds for one plugin only goes under "Plugin".
 
 ### Git
 
-- Conventional Commits in English; the scope names the skill, agent or rule:
-  `fix(<skill-name>): …`.
+- Conventional Commits in English, always with a scope: the skill, agent or rule, as in
+  `fix(<skill-name>): …`, otherwise the area, such as `release`, `readme` or `agents`.
 - One commit per completed, coherent step.
 - Markdown prose wraps at 100 columns.
 - Run `claude plugin validate .` before pushing. Ask before pushing.
