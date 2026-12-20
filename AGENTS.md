@@ -45,8 +45,9 @@ at all. What holds for one plugin only goes under "Plugin".
 
 ## Plugin
 
-This repo is the `charter` plugin: rule files for coding agents plus the skills around them. Rules
-reach a project only through `/charter:install-rules`, which writes them as plain files to
+This repo is the `charter` plugin: rule files for coding agents and the skill that installs them.
+Skills that do other work belong in `elnebuloso/agent-plugin-werkbank`. Rules reach a project only
+through `/charter:install-rules`, which writes them as plain files to
 `.claude/rules/agent-plugin-charter/`. Nothing here is active while you work in this repo.
 
 ### Rules are installed, never injected
@@ -77,9 +78,8 @@ A new rule that fails one of them belongs in the discussion, not in a file.
   common alternative — `AskUserQuestion` needs two options. A placeholder missing from that list
   is never asked for. `grep -rno '<[A-Z_]*>' rules` lists the ones in use.
 - Lowercase brackets like `<topic>` or `<adr-dir>` are filled in by the model at runtime.
-- A skill that needs a setting reads it from the installed rule, the way `adrs-consolidate` reads
-  `<ADR_DIRECTORY>` from `.claude/rules/agent-plugin-charter/adrs.md`, and asks when the rule is
-  not installed. It never hardcodes the default.
+- Skills in `werkbank` read settings from the installed `adrs`, `backlog`, `design`, `handbook` and
+  `v0-design` rules. Renaming one of these files or the target directory breaks them.
 
 ### README.md
 
@@ -90,5 +90,5 @@ A new rule that fails one of them belongs in the discussion, not in a file.
 
 ### Language
 
-Everything here is written in English: rules, skills, agents, README. `<LANGUAGE>` is how an
+Everything here is written in English: rules, skills, README. `<LANGUAGE>` is how an
 adopting project chooses its own.

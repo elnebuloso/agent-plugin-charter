@@ -1,6 +1,6 @@
 # charter
 
-Rules and skills for coding agents — pick the rules your project needs, installed as files you own.
+Rules for coding agents — pick the ones your project needs, installed as files you own.
 
 ## Why rules you install beat rules a plugin injects
 
@@ -109,6 +109,11 @@ The `v0-` rules hold for one phase of a project and are deleted from it when tha
 
 ## Skills
 
+The audits, mockups, UX analysis, ADR consolidation and testing strategy moved to the
+[werkbank](https://github.com/elnebuloso/agent-plugin-werkbank) plugin in 0.21.0: install it with
+`claude plugin install werkbank@elnebuloso` and call `/werkbank:<skill>` instead of
+`/charter:<skill>`.
+
 ### Install rules – `/charter:install-rules`
 
 ```text
@@ -134,109 +139,3 @@ Rules and a language can be passed directly:
 
 This installs those three rules without asking which ones, with German wherever a rule asks for a
 language; settings still missing are asked for.
-
-### Mockups – `/charter:mockups`
-
-```text
-/charter:mockups
-```
-
-Evolves the visual design through click dummies in plain HTML and CSS, each with a light/dark
-switch. It first asks which installed design skills may build. Per round it asks how far the
-mockups may move away from the current UI — a new look only, a new layout, or screens rethought
-from what the product does — and which screens to cover, then offers nine directions, each
-described in plain words with an ASCII sketch. Three of them become lines in the directory the
-installed `v0-design` rule names: `01/01`, `02/01`, `03/01`, each built by its own subagent with
-the allowed design skill that fits its direction, a different one per line. With "Your call" it
-decides the round itself and asks nothing. The user then develops a line stage by stage (`03/02`,
-`03/03`), adds new lines, throws out the lines they no longer want — deleted, not kept — or
-chooses a version. The skill writes the chosen one down as a design description outside the
-mockups — the file the `design` rule names, `docs/design.md` by default — plus a component page
-next to it that shows every kind of element the frontend uses in the chosen design, one below the
-other. It says which screens the description does not cover, points to installing `design` in
-place of `v0-design`, and offers to delete the mockups. An `index.html` lists the lines in the
-race, each with its design skill, to click through from. Built versions are never changed, and a
-log keeps the state across sessions.
-
-### UX analysis – `/charter:ux-analysis`
-
-```text
-/charter:ux-analysis
-```
-
-Analyses a web application's usability and structure as a whole — from screenshots of every page
-and state and from using the application itself — and writes a target concept: problems, areas
-and layouts where the analysis calls for them, a target sitemap, the purpose of every page,
-components, and a prioritised plan. Asks the language of the document first; writes it with the
-screenshots to `docs/ux/`; changes no file of the project. The visual design is left to
-`/charter:mockups`.
-
-### Code audit – `/charter:code-audit`
-
-```text
-/charter:code-audit
-```
-
-Audits the codebase as it stands, not a diff — through the eyes of a senior developer who would
-have to take the project over, measured against the project's own rules. Writes one report to
-`docs/audits/`; changes no source file.
-
-### Audit the handbook – `/charter:handbook-audit`
-
-```text
-/charter:handbook-audit
-```
-
-Checks the existing pages in the directory the installed `handbook` rule names against that rule,
-and nothing else. Reports the findings per page, the flaws in the product the pages had to write
-around, and what it could not decide without asking. Changes only the pages the user picks.
-
-#### With arguments
-
-```text
-/charter:handbook-audit docs/handbook/billing
-```
-
-### Consolidate ADRs – `/charter:adrs-consolidate`
-
-```text
-/charter:adrs-consolidate
-```
-
-Consolidates the ADRs in the directory the installed `adrs` rule names so that one ADR answers each
-question: where a decision is spread over partly superseded ADRs, a new ADR replaces them whole and
-they stay as superseded. ADRs that stand on their own keep their number, no ADR is deleted, and the
-index is brought up to date. Works in phases and stops for approval before any ADR changes.
-
-### Backlog tasks from a code audit – `/charter:backlog-from-code-audit`
-
-```text
-/charter:backlog-from-code-audit
-```
-
-Turns the findings of an audit document — such as one from `/charter:code-audit` — into
-Backlog.md tasks: one per finding, related ones bundled, questions as tasks of their own, existing
-tasks extended instead of duplicated, findings the code no longer has left out. Every task stands on
-its own and never mentions the audit. Shows a preview and writes nothing before it is approved;
-touches neither the audit nor the code.
-
-#### With arguments
-
-```text
-/charter:backlog-from-code-audit docs/audits/2026-10-30-1658-full.md m-0
-```
-
-### Testing strategy – `/charter:testing-strategy`
-
-```text
-/charter:testing-strategy
-```
-
-Stops the agent from running every suite for every small change. Works with any language, test
-runner and task runner. It measures each suite as the task runner starts it, one file of each kind
-and the runner's change-based selection, each run under a time limit, and finds the slowest file.
-For the suites the user picks once their cost is known, it runs every integration and end-to-end
-file on its own to catch tests that pass only after another file set up their state. Test fixes and
-narrow runs in the task runner are proposed and applied only as approved. The result is
-`.claude/rules/testing-strategy.md`: the measured cost of each run, the cheapest check per kind of
-change, and the full suites before the commit that ships. CI stays as it is; nothing is committed.
