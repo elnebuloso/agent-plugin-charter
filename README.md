@@ -75,7 +75,7 @@ claude plugin update charter@elnebuloso
 | `commits.md` | Projects that use Conventional Commits | One coherent change per commit, which type cuts a release, empty `feat` commits on request, `git pull --rebase` before a push |
 | `design.md` | Web frontends whose visual design is agreed and written down | Styling only with the values in the design file; what it leaves open is asked, not invented |
 | `make.md` | Projects driven by a `Makefile` | Run the target instead of the command behind it, and what a command has to earn before it becomes one |
-| `private-notes.md` | Anyone who keeps notes in the repo the agent must not touch | A directory the agent never reads, searches or edits, unless the user names a file |
+| `private-directory.md` | Anyone who keeps files in the repo the agent must not touch | A directory the agent never reads, searches or edits, unless the user names a file |
 | `superpowers.md` | Users of the Superpowers plugin | File naming, language and standing of specs and plans |
 | `tests.md` | Projects with automated tests | What gets a test and at which level, a regression test for every bugfix, no test that fails on its own |
 | `v0-adrs.md` | Projects below 1.0 that keep architecture decision records | Every ADR stays a draft until the user reviews them all before 1.0: a direction, not a constraint, rewritten rather than superseded |
@@ -87,11 +87,11 @@ Some rules carry settings the project chooses at the first install: the rules th
 `adrs`, `backlog`, `superpowers` — ask for the language that prose is written in, one answer per
 rule; `adrs` also asks where the ADRs live (default `docs/decisions`), `v0-design` where the mockups
 live (default `docs/mockups`), `design` where the agreed design is written down (default
-`docs/design.md`), `private-notes` where the private notes live (default `docs/private`). The
+`docs/design.md`), `private-directory` where the private files live (default `docs/private`). The
 answers stay in the installed files, and updates keep them.
 
-`private-notes` is a limit the model keeps, not a lock. A search can still reach the directory by
-accident; keeping it in `.gitignore` hides it from searches that honour that file, ripgrep among
+`private-directory` is a limit the model keeps, not a lock. A search can still reach the directory
+by accident; keeping it in `.gitignore` hides it from searches that honour that file, ripgrep among
 them, and a deny rule in the project's `.claude/settings.json` blocks Claude Code's file tools
 outright — adjust the path to the one you chose:
 

@@ -1,4 +1,4 @@
-# The user's private notes
+# The user's private directory
 
 `<PRIVATE_DIRECTORY>/` belongs to the user alone: ideas, drafts, documents nobody else acts on.
 

@@ -42,7 +42,7 @@ A rule may carry settings the project chooses, written as `<UPPERCASE_NAME>`:
   common alternative `design/mockups`.
 - `<DESIGN_FILE>` — the description of the agreed visual design. Default
   `docs/design.md`, common alternative `DESIGN.md`.
-- `<PRIVATE_DIRECTORY>` — the user's private notes, kept from the agent. Default
+- `<PRIVATE_DIRECTORY>` — what belongs to the user alone, kept from the agent. Default
   `docs/private`, common alternative `docs/notes`.
 
 A setting is chosen once. The project's existing copy of a rule holds the values
