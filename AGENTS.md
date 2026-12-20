@@ -79,9 +79,13 @@ an adopting project chooses its own.
 
 - The version lives in `.claude-plugin/plugin.json`. Claude Code detects updates by this version
   only — without a bump, users get no update.
-- Before pushing, bump it by SemVer from the Conventional Commit types since the last release:
-  `fix:` → patch, `feat:` → minor, `feat!:` / `BREAKING CHANGE:` → major. While pre-1.0, a
-  breaking change bumps the minor. A batch of only `docs`/`chore`/`refactor`/`style` needs no bump.
+- Never change the version by hand. On a push to `main`, `.github/workflows/release.yml` runs
+  semantic-release, which derives it from the Conventional Commits since the last tag, commits it as
+  `chore: release <version>`, tags `v<version>` and publishes the GitHub release.
+- `fix:`, `perf:` and reverts → patch, `feat:` → minor. While pre-1.0, a breaking change (`feat!:` /
+  `BREAKING CHANGE:`) bumps the minor too; the rule in `.releaserc.json` that does this goes when
+  1.0 is due. `docs`/`chore`/`ci`/`refactor`/`style` release nothing.
+- The release commit lands on `main`: pull before the next push.
 - A plugin update never changes a project's installed rules; users pull them in with
   `/charter:install-rules`.
 
