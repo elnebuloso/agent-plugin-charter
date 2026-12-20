@@ -68,15 +68,16 @@ claude plugin update charter@elnebuloso
 
 | Rule | For whom | What it covers |
 | --- | --- | --- |
-| `base.md` | Any project, any language | Working principles, design and git conventions, no push unless asked |
+| `base.md` | Any project, any language | Working principles, design conventions, no push unless asked and no rewriting of pushed history |
 | `adrs.md` | Projects that keep architecture decision records | Read the decision record before working in an area, plus when and how to write one, supersede one and keep the index |
 | `backlog.md` | Users of the Backlog.md CLI | How task entries are written |
 | `chat.md` | Anyone who wants to see that the rules are loaded | A marker at the start of every final chat reply |
+| `commits.md` | Projects that use Conventional Commits | One coherent change per commit, which type cuts a release, empty `feat` commits on request, `git pull --rebase` before a push |
 | `design.md` | Web frontends whose visual design is agreed and written down | Styling only with the values in the design file; what it leaves open is asked, not invented |
 | `make.md` | Projects driven by a `Makefile` | Run the target instead of the command behind it, and what a command has to earn before it becomes one |
 | `private-notes.md` | Anyone who keeps notes in the repo the agent must not touch | A directory the agent never reads, searches or edits, unless the user names a file |
-| `releases.md` | Projects whose release tooling derives the version from commits | Which commit type cuts a release, and empty `feat` commits on request |
 | `superpowers.md` | Users of the Superpowers plugin | File naming, language and standing of specs and plans |
+| `tests.md` | Projects with automated tests | What gets a test and at which level, a regression test for every bugfix, no test that fails on its own |
 | `v0-adrs.md` | Projects below 1.0 that keep architecture decision records | Every ADR stays a draft until the user reviews them all before 1.0: a direction, not a constraint, rewritten rather than superseded |
 | `v0-commits.md` | Projects below 1.0 whose release tooling derives the version from commits | No breaking-change markers, so no commit cuts `1.0.0` |
 | `v0-database.md` | Projects below 1.0 with a database schema | No migrations below 1.0; the first one is created from the final schema as the last step before it |
