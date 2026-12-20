@@ -31,9 +31,9 @@
   second implementation, a test seam or a concrete plan already exists.
 - **Default to no comment.** Comment only a *why* the code can't show (constraint, workaround,
   trade-off). Never narrate what the code does, no section banners. A comment, doc comment, log
-  line or test description is self-contained — never a pointer to an ADR, ticket, issue or design
-  doc, which move or die while the code stays; state the why itself.
-  ❌ `// retry per ADR-007` ✅ `// max 3 retries: provider locks after the 4th`
+  line or test description is self-contained — never a pointer to a ticket, issue or document, which
+  move or die while the code stays; state the why itself.
+  ❌ `// retry, see ticket 4711` ✅ `// max 3 retries: provider locks after the 4th`
   Before keeping a comment, check whether a better name or a test says it instead — usually one of
   them does.
 - **Doc comments go on public API only** (docstring, JSDoc, Javadoc, `///`) — and only for what
