@@ -78,8 +78,8 @@ A new rule that fails one of them belongs in the discussion, not in a file.
   common alternative — `AskUserQuestion` needs two options. A placeholder missing from that list
   is never asked for. `grep -rno '<[A-Z_]*>' rules` lists the ones in use.
 - Lowercase brackets like `<topic>` or `<adr-dir>` are filled in by the model at runtime.
-- Skills in `werkbank` read settings from the installed `adrs`, `backlog`, `design`, `handbook` and
-  `v0-design` rules. Renaming one of these files or the target directory breaks them.
+- Skills in `werkbank` read settings from the installed `adrs`, `backlog`, `design` and `v0-design`
+  rules. Renaming one of these files or the target directory breaks them.
 
 ### README.md
 

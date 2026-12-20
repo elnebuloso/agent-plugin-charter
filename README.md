@@ -18,7 +18,7 @@ the rule text into every session. We built that first and tested it. It falls sh
   as JSON, which pulls in `jq` or a script.
 - **It needs a Unix shell.** On Windows without Git Bash, hooks run in PowerShell and the rule
   silently never loads.
-- **One setting for every project.** Plugin options are stored per user, so a handbook in German
+- **One setting for every project.** Plugin options are stored per user, so ADRs in German
   here and specs in English there is not possible.
 - **You can't edit it.** A rule you disagree with stays on, unless you switch off the whole plugin.
 - **Updates change your rules unread.** Every plugin update rewrites the rules in every project at
@@ -32,7 +32,7 @@ with any rule file — and everything above turns around:
   no shell, no `jq`; it works on Windows as it does anywhere.
 - **Your choice, per project.** You pick which rules a project gets. A project without ADRs never
   carries the ADR rules.
-- **Settings per project, per rule.** Language, ADR directory, handbook directory — asked once,
+- **Settings per project, per rule.** Language, ADR directory, mockup directory — asked once,
   kept in the file, kept on every update.
 - **Yours to edit.** Read what was written and delete what you disagree with. A rule you don't
   actually want is worse than no rule, because the model will follow it.
@@ -73,7 +73,6 @@ claude plugin update charter@elnebuloso
 | `backlog.md` | Users of the Backlog.md CLI | How task entries are written |
 | `chat.md` | Anyone who wants to see that the rules are loaded | A marker at the start of every final chat reply |
 | `design.md` | Web frontends whose visual design is agreed and written down | Styling only with the values in the design file; what it leaves open is asked, not invented |
-| `handbook.md` | Projects with product documentation in the repo | How handbook pages are written: what earns a sentence, what never goes in, examples and screenshots |
 | `make.md` | Projects driven by a `Makefile` | Run the target instead of the command behind it, and what a command has to earn before it becomes one |
 | `private-notes.md` | Anyone who keeps notes in the repo the agent must not touch | A directory the agent never reads, searches or edits, unless the user names a file |
 | `releases.md` | Projects whose release tooling derives the version from commits | Which commit type cuts a release, and empty `feat` commits on request |
@@ -84,12 +83,11 @@ claude plugin update charter@elnebuloso
 | `v0-design.md` | Web frontends whose visual design is not agreed yet | Structure and function only: no own styling, browser defaults, third-party styling unmodified — mockups exempt |
 
 Some rules carry settings the project chooses at the first install: the rules that govern prose —
-`adrs`, `backlog`, `handbook`, `superpowers` — ask for the language that prose is written in, one
-answer per rule; `adrs` also asks where the ADRs live (default `docs/decisions`), `handbook` where
-its pages live (default `docs/handbook`), `v0-design` where the mockups live (default
-`docs/mockups`), `design` where the agreed design is written down (default `docs/design.md`),
-`private-notes` where the private notes live (default `docs/private`). The answers stay in the
-installed files, and updates keep them.
+`adrs`, `backlog`, `superpowers` — ask for the language that prose is written in, one answer per
+rule; `adrs` also asks where the ADRs live (default `docs/decisions`), `v0-design` where the mockups
+live (default `docs/mockups`), `design` where the agreed design is written down (default
+`docs/design.md`), `private-notes` where the private notes live (default `docs/private`). The
+answers stay in the installed files, and updates keep them.
 
 `private-notes` is a limit the model keeps, not a lock. A search can still reach the directory by
 accident; keeping it in `.gitignore` hides it from searches that honour that file, ripgrep among
@@ -112,7 +110,8 @@ The `v0-` rules hold for one phase of a project and are deleted from it when tha
 The audits, mockups, UX analysis, ADR consolidation and testing strategy moved to the
 [werkbank](https://github.com/elnebuloso/agent-plugin-werkbank) plugin in 0.21.0: install it with
 `claude plugin install werkbank@elnebuloso` and call `/werkbank:<skill>` instead of
-`/charter:<skill>`.
+`/charter:<skill>`. The `handbook` rule and its audit are gone; `/werkbank:write-documentation`
+writes product documentation instead.
 
 ### Install rules – `/charter:install-rules`
 

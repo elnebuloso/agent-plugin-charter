@@ -38,8 +38,6 @@ A rule may carry settings the project chooses, written as `<UPPERCASE_NAME>`:
   the language most of the project's prose is in.
 - `<ADR_DIRECTORY>` — where the ADRs live. Default `docs/decisions`, common
   alternative `docs/adr`.
-- `<HANDBOOK_DIRECTORY>` — where the handbook pages live. Default `docs/handbook`,
-  common alternative `docs/guide`.
 - `<MOCKUP_DIRECTORY>` — where design mockups live. Default `docs/mockups`,
   common alternative `design/mockups`.
 - `<DESIGN_FILE>` — the description of the agreed visual design. Default
@@ -51,7 +49,7 @@ A setting is chosen once. The project's existing copy of a rule holds the values
 it was installed with — read them from the place the placeholder sits in the
 source. An update keeps them without asking again. Ask only for a setting the
 copy holds no value for: on a first install, or when a new version brings a new
-one. Each rule gets its own answers; a handbook in one language and specs in
+one. Each rule gets its own answers; ADRs in one language and specs in
 another is fine.
 
 ## Take stock
