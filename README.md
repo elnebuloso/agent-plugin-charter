@@ -70,7 +70,7 @@ claude plugin update charter@elnebuloso
 | --- | --- | --- |
 | `base.md` | Any project, any language | Working principles, design conventions, no push unless asked and no rewriting of pushed history |
 | `adrs.md` | Projects that keep architecture decision records | Read the decision record before working in an area, plus when and how to write one, supersede one and keep the index |
-| `backlog.md` | Users of the Backlog.md CLI | How task entries are written |
+| `backlog.md` | Users of the Backlog.md CLI | How task entries are written and kept current |
 | `chat.md` | Anyone who wants to see that the rules are loaded | A marker at the start of every final chat reply |
 | `commits.md` | Projects that use Conventional Commits | One coherent change per commit, always with a scope, which type cuts a release, empty `feat` commits on request, `git pull --rebase` before a push |
 | `design.md` | Web frontends whose visual design is agreed and written down | Styling only with the values in the design file; what it leaves open is asked, not invented |
